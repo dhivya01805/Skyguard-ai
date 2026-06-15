@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ predict | upper }} Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            background-color: #f0f4f8;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 5px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 81, 255, 0.3), 0 10px 20px rgba(0, 81, 255, 0.15);
+            background-color: #b8ddc0;
+        }
+        .header-img {
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .info-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .info-left {
+        display: flex;
+        justify-content: center; /* Horizontally centers the image */
+        align-items: center;    /* Vertically centers the image */
+        flex-direction: column; /* Ensures content stacks vertically */
+        text-align: center;     /* Centers the text content */
+    }
+    .info-left img {
+        max-width: 100%; /* Ensures the image doesn't overflow its container */
+        height: auto;    /* Maintains aspect ratio */
+        border-radius: 15px; /* Optional styling for rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds a slight shadow */
+    }
+
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            color: #333;
+        }
+        table th {
+            background-color: #4a90e2;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            background-color: #f9f9f9;
+        }
+        table tr:nth-child(even) td {
+            background-color: #f0f8ff;
+        }
+        table tr:hover td {
+            background-color: #e0ebf6;
+        }
+        .card h2 {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body class="bg-red-100 p-6">
+    <nav class="bg-teal-500 p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-Black text-3xl font-bold hover:text-teal-200 transition duration-300">AUTISM SPECTURM DISORDER</a>
+            <ul class="flex space-x-8">
+                <li><a href="/" class="text-Black text-lg font-medium hover:bg-teal-600 px-4 py-2 rounded-lg transition duration-300">Home</a></li>
+                <li><a href="{% url 'model' %}" class="text-Black text-lg font-medium hover:bg-teal-600 px-4 py-2 rounded-lg transition duration-300">Model</a></li>
+                <li><a href="{% url 'Database' %}" class="text-Black text-lg font-medium hover:bg-teal-600 px-4 py-2 rounded-lg transition duration-300">Database</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4">
+        <div class="info-section card">
+            <!-- Left Section: Image -->
+             <div class="info-left">
+                <center>
+                    <p><strong>Classified image:</strong></p>
+
+                    <img height="300px" width="300px" src="{{ obj.image.url }}" alt="Classified image">
+                </center>
+               
+            </div>
+            
+            
+            
+            
+
+            <!-- Right Section: Description and Details -->
+            <div class="info-right">
+                <center> <h1 class="text-4xl font-bold mb-6">{{ predict | upper }}</h1>
+                </center>
+
+                {% if obj %}
+                <div class="grid gap-6">
+                    {% if predict == 'A10' %}
+                    
+                    <p>Predicted Aircraft: A10</p>
+                    
+                    {% elif predict == 'AV8B' %}
+                        
+                        <p>Predicted Aircraft: AV8B</p>
+                        
+                    {% elif predict == 'B1' %}
+                        
+                        <p>Predicted Aircraft: B1</p>
+                        
+                    {% elif predict == 'B2' %}
+                    
+                        <p>Predicted Aircraft: B2</p>
+                        
+                    {% elif predict == 'B52' %}
+                        
+                        <p>Predicted Aircraft: B52</p>
+                        
+                    {% elif predict == 'C2' %}
+                        
+                        <p>Predicted Aircraft: C2</p>
+                        
+                    {% elif predict == 'C17' %}
+                        
+                        <p>Predicted Aircraft: C17</p>
+                    
+                    {% elif predict == 'C130' %}
+                        
+                        <p>Predicted Aircraft: C130</p>
+                    
+                    {% elif predict == 'EF2000' %}
+                        
+                        <p>Predicted Aircraft: EF2000</p>
+                    
+                    {% elif predict == 'F4' %}
+                        
+                        <p>Predicted Aircraft: F4</p>
+                    
+                    {% elif predict == 'F14' %}
+                        
+                        <p>Predicted Aircraft: F14</p>
+                        
+                    {% elif predict == 'F15' %}
+                        
+                        <p>Predicted Aircraft: F15</p>
+                        
+                    {% elif predict == 'F16' %}
+                    
+                        <p>Predicted Aircraft: F16</p>
+                    
+                    {% elif predict == 'F18' %}
+                        
+                        <p>Predicted Aircraft: F18</p>
+                        
+                    {% elif predict == 'F22' %}
+                        
+                        <p>Predicted Aircraft: F22</p>
+                    
+                    {% elif predict == 'F35' %}
+                        
+                        <p>Predicted Aircraft: F35</p>
+                    
+                    {% elif predict == 'F117' %}
+                    
+                        <p>Predicted Aircraft: F117</p>
+                        
+                    {% elif predict == 'H6' %}
+                    
+                        <p>Predicted Aircraft: H6</p>
+                    
+                    {% elif predict == 'J10' %}
+                        
+                        <p>Predicted Aircraft: J10</p>
+                        
+                    {% elif predict == 'J20' %}
+                    
+                        <p>Predicted Aircraft: J20</p>
+                        
+                    {% elif predict == 'JAS39' %}
+
+                        <p>Predicted Aircraft: JAS39</p>
+
+                    {% elif predict == 'JH7' %}
+                        <p>Predicted Aircraft: JH7</p>
+                    
+                    {% elif predict == 'Mirage2000' %}
+                    
+                        <p>Predicted Aircraft: Mirage2000</p>
+                    
+                    {% elif predict == 'P3' %}
+                    
+                        <p>Predicted Aircraft: P3</p>
+                    
+                    {% elif predict == 'Passenger_Aircraft' %}
+                    
+                        <p>Predicted Aircraft: Passenger Aircraft</p>
+                    
+                    {% elif predict == 'Rafale' %}
+                        
+                        <p>Predicted Aircraft: Rafale</p>
+                    
+                    {% elif predict == 'RQ4' %}
+                        
+                        <p>Predicted Aircraft: RQ4</p>
+                        
+                    {% elif predict == 'SR71' %}
+                        
+                        <p>Predicted Aircraft: SR71</p>
+                    
+                    {% elif predict == 'Su25' %}
+                    
+                        <p>Predicted Aircraft: Su25</p>
+                        
+                    {% elif predict == 'Su34' %}
+                        
+                        <p>Predicted Aircraft: Su34</p>
+                        
+                    {% elif predict == 'Su57' %}
+                    
+                        <p>Predicted Aircraft: Su57</p>
+                        
+                    {% elif predict == 'TB2' %}
+                    
+                        <p>Predicted Aircraft: TB2</p>
+                    
+                    {% elif predict == 'Tornado' %}
+                        
+                        <p>Predicted Aircraft: Tornado</p>
+                    
+                    {% elif predict == 'Tu22M' %}
+                        
+                        <p>Predicted Aircraft: Tu22M</p>
+                        
+                    {% elif predict == 'Tu95' %}
+
+                        <p>Predicted Aircraft: Tu95</p>
+                    
+                    {% elif predict == 'Tu160' %}
+                    
+                        <p>Predicted Aircraft: Tu160</p>
+                    
+                    {% elif predict == 'U2' %}
+                    
+                        <p>Predicted Aircraft: U2</p>
+                    
+                    {% elif predict == 'US2' %}
+                    
+                        <p>Predicted Aircraft: US2</p>
+                        
+                    {% elif predict == 'V22' %}
+                    
+                        <p>Predicted Aircraft: V22</p>
+                    
+                    {% elif predict == 'Vulcan' %}
+                    
+                        <p>Predicted Aircraft: Vulcan</p>
+                        
+                    {% else %}
+                        <p>No classification matched.</p>
+                    {% endif %}
+                
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>

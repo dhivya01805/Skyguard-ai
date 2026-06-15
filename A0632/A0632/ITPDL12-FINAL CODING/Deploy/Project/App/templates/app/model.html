@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deep Learning Aircraft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: url(https://images.dassault-aviation.com/w_1200,h_630,f_auto,q_auto,g_center,dpr_auto,c_fill/wp-auto-upload/2/files/2020/07/DA00039987-570x288.jpg) no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    #up-wrap {
+      width: 700px;
+      padding: 40px;
+      border-radius: 15px;
+      border: 2px solid #f1dd80;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.85); /* transparent white */
+    }
+
+    h1 {
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+
+    #up-demo {
+      color: #333;
+      font-size: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    form p {
+      margin: 0;
+      color: #555;
+    }
+
+    input[type="submit"] {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 25px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #c82333;
+    }
+
+    #code-boxx {
+      font-weight: 600;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    #code-boxx a {
+      display: inline-block;
+      padding: 8px 16px;
+      text-decoration: none;
+      background: #dc3545;
+      color: #fff;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    #code-boxx a:hover {
+      background: #c82333;
+    }
+
+    /* Optional: Style CSRF token paragraph */
+    form p:has(input[name='csrfmiddlewaretoken']) {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="up-wrap">
+    <h1>Deep Learning for Aircraft Systems</h1>
+    <div id="up-demo">
+     Aircraft deep learning deployment focuses on integrating advanced neural network models to enhance aviation system performance, improve safety protocols, and optimize operational efficiency through intelligent data-driven insights.
+    </div>
+    <br />
+    <form action="" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <p>{{ form.as_p }}</p>
+      <input type="submit" value="Submit">
+    </form>
+    <div id="code-boxx">
+      Go To <a href="{% url 'users-home' %}" target="_blank">HOME</a>
+    </div>
+  </div>
+</body>
+</html>

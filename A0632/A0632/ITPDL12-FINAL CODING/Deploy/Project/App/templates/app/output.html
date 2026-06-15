@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<style>
+  body, h1, h2, p {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Body Styling */
+  body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #f8d7da; /* light red background tone */
+    color: #333;
+    padding: 20px;
+  }
+
+  /* Header Styling */
+  header {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 16px 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+  }
+
+  /* Main Content Container */
+  .details {
+    background: #ffffff;
+    border-left: 6px solid #dc3545;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 1000px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .details:hover {
+    transform: scale(1.01);
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+  }
+
+  /* Image Styling */
+  .image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Info and Description Sections */
+  .info, .description {
+    margin-top: 25px;
+  }
+
+  .info h2,
+  .description h2 {
+    font-size: 1.8rem;
+    color: #dc3545;
+    border-bottom: 2px solid #dc3545;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .description p {
+    font-size: 1.05em;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  strong {
+    color: #000;
+  }
+
+  /* Section Subheadings */
+  .description h3 {
+    font-size: 1.4rem;
+    color: #66101b;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    border-left: 5px solid #dc3545;
+    padding-left: 15px;
+    background-color: #fbeaec;
+    border-radius: 5px;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .details {
+      padding: 20px;
+      margin: 20px 10px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+    }
+
+    .info h2,
+    .description h2 {
+      font-size: 1.5rem;
+    }
+
+    .description h3 {
+      font-size: 1.2rem;
+    }
+  }
+</style>
+
+<body>
+    <!-- <div class="text-gray-700 bg-cover bg-[url('https://images.pexels.com/photos/2255801/pexels-photo-2255801.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')]"> -->
+        <nav class="fixed bg-white w-full z-10 border-b border-solid border-gray-300">
+          <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+            <a href="#" class="font-bold text-2xl lg:text-4xl">
+                BORDER DEFENCE
+            </a>
+            <div class="block md:hidden">
+              <button class="flex items-center px-3 py-2 border rounded text-gray-500 boder-gray-600 hiver:text-gray-800">
+                <svg class="fill-current h-3 w-3" viewBox="0 0 20 20" xmlns="http://wwww.w3.org/2000/svg">
+                  <title>Menu</title>
+                  <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" />
+                </svg>
+              </button>
+            </div>
+            <div class="hidden md:block">
+              <ul class="inline-flex">
+                <li>
+                  <a href="/" class="px-4 font-bold hover:text-gray-800">
+                    Home
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="{% url 'model' %}" class="px-4 font-bold hover:text-gray-800">
+                    Model
+                  </a>
+                </li>
+                <li>
+                  <a href="{% url 'Database' %}" class="px-4 font-bold hover:text-gray-800">
+                    Model Database
+                  </a>
+                </li>
+                {% if user.is_authenticated %}
+                <li>  
+                    <a href="{% url 'logout' %}" class=" hover:text-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                        </svg>
+                    </a>
+                </li>
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </nav>
+        <nav>
+            {% if obj %}<br><br><br><br>
+        
+                    {% if predict == 'FOUND THIS IMAGE IS A-10 Thunderbolt II' %}
+                    
+                    <header>
+                      <h1>A-10 Thunderbolt II</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="A-10 Thunderbolt II">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Close Air Support (CAS)</p>
+                          <p><strong>Primary Armament:</strong> GAU-8/A Avenger 30mm cannon</p>
+                          <p><strong>Secondary Armament:</strong> Variety of bombs and rockets, including AGM-65 Maverick missiles</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately 450 mph (724 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,500 miles (4,023 km) with drop tanks</p>
+                          <p><strong>Features:</strong> Armor protection for pilot and critical systems, dual-engine redundancy, and high maneuverability</p>
+                      </div>
+                      <div class="description">
+                        <h2>Overview</h2>
+    
+                        <h3>Introduction</h3>
+                        <p>The A-10 Thunderbolt II, often known by its nickname "Warthog," is a twin-engine, subsonic, straight-wing aircraft designed primarily for close air support (CAS) of ground forces. Developed by Fairchild Republic, the A-10 is renowned for its rugged design and exceptional durability, enabling it to perform effectively in combat environments.</p>
+                        
+                        <h3>Primary Armament</h3>
+                        <p>One of the standout features of the A-10 is its GAU-8/A Avenger cannon, a powerful 30mm rotary cannon capable of firing high-explosive and armor-piercing rounds. This cannon is housed in the nose of the aircraft and provides the A-10 with formidable firepower for engaging enemy ground targets, including tanks and armored vehicles.</p>
+                        
+                        <h3>Versatility and Armament</h3>
+                        <p>In addition to its primary cannon, the A-10 can be armed with a variety of bombs and rockets, including guided missiles like the AGM-65 Maverick. This versatility allows it to engage a wide range of targets with precision. The aircraft's design also incorporates a high level of protection for both the pilot and the aircraft’s vital systems, including a titanium armor around the cockpit and redundant systems that enhance its survivability on the battlefield.</p>
+                        
+                        <h3>Performance and Range</h3>
+                        <p>With a maximum speed of approximately 450 mph (724 km/h) and a range of around 2,500 miles (4,023 km) when equipped with external fuel tanks, the A-10 is well-suited for extended missions. Its slow speed and maneuverability make it ideal for close support roles, allowing it to loiter over the battlefield and provide sustained firepower and support.</p>
+                        
+                        <h3>Operational Impact</h3>
+                        <p>The A-10 Thunderbolt II has been a crucial asset in various conflicts, providing invaluable support to ground troops and demonstrating its effectiveness in countering armored threats. Its continued service underscores its enduring relevance and the specialized role it fulfills in modern military operations.</p>
+                    </div>
+                  </section>
+                
+                  
+  
+
+                    {% elif predict == 'FOUND THIS IMAGE IS McDonnell Douglas AV-8B Harrier II' %}
+
+                    <header>
+                      <h1>McDonnell Douglas AV-8B Harrier II</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="McDonnell Douglas AV-8B Harrier II">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Vertical Takeoff and Landing (VTOL) Attack Aircraft</p>
+                          <p><strong>Primary Armament:</strong> 25mm GAU-12/U cannon</p>
+                          <p><strong>Secondary Armament:</strong> Various bombs and missiles, including AGM-65 Maverick missiles</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately 500 mph (805 km/h)</p>
+                          <p><strong>Range:</strong> Around 300 miles (480 km) with combat load</p>
+                          <p><strong>Features:</strong> VTOL capabilities, advanced avionics, and supersonic speed in horizontal flight</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The McDonnell Douglas AV-8B Harrier II is a versatile vertical takeoff and landing (VTOL) aircraft designed for close air support and strike missions. It is an upgraded version of the original Harrier with enhanced capabilities and advanced avionics. The Harrier II can operate from short and unpaved airstrips, making it highly adaptable for various operational environments.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The AV-8B is equipped with a 25mm GAU-12/U cannon, which provides significant firepower for engaging ground targets. The aircraft can also carry a range of ordnance, including guided missiles such as the AGM-65 Maverick, making it effective against a variety of targets.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>Its VTOL capabilities allow the Harrier II to operate from small and improvised airfields, enhancing its operational flexibility. The aircraft can carry various bombs and missiles, allowing it to engage multiple types of targets with precision. This versatility makes it a valuable asset in both air-to-ground and air-to-air combat scenarios.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of around 500 mph (805 km/h) and a combat range of approximately 300 miles (480 km), the AV-8B Harrier II is capable of performing extended missions while maintaining high-speed performance. Its ability to take off and land vertically offers a significant tactical advantage in combat situations.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The AV-8B Harrier II has been used extensively in various military operations due to its unique VTOL capabilities and combat effectiveness. Its deployment has proven critical in providing close air support and conducting strike missions from locations with limited infrastructure.</p>
+                      </div>
+                  </section>
+                  
+                    
+  
+                    {% elif predict == 'FOUND THIS IMAGE IS B-1 defensive electronics' %} 
+                    
+                    <header>
+                      <h1>B-1 Defensive Electronics</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="B-1 Defensive Electronics">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> Conventional and precision-guided munitions</p>
+                          <p><strong>Secondary Armament:</strong> Defensive countermeasures and electronic warfare systems</p>
+                          <p><strong>Crew:</strong> 4 (pilot, co-pilot, and 2 systems operators)</p>
+                          <p><strong>Speed:</strong> Approximately Mach 1.2 (800 mph, 1,287 km/h)</p>
+                          <p><strong>Range:</strong> Around 6,000 miles (9,656 km) with aerial refueling capability</p>
+                          <p><strong>Features:</strong> Advanced electronic warfare systems, stealth technology, and variable-sweep wing design</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The B-1 Lancer is a supersonic variable-sweep wing strategic bomber developed by Rockwell International for the United States Air Force. It is known for its speed, long-range capabilities, and versatility in delivering both conventional and precision-guided munitions. The B-1 is equipped with advanced defensive electronics to enhance its survivability in hostile environments.</p>
+                          
+                          <h3>Defensive Electronics</h3>
+                          <p>The B-1 Lancer features state-of-the-art defensive electronics designed to protect the aircraft from a variety of threats. This includes advanced radar systems, electronic countermeasures, and defensive jamming systems that work together to counter enemy radar and missile systems. The aircraft's defensive suite enhances its ability to penetrate hostile airspace and complete its mission effectively.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The B-1 can carry a wide array of munitions, including both conventional bombs and precision-guided missiles. Its internal weapons bays and external hardpoints provide flexibility in mission planning and allow the aircraft to adapt to various operational requirements. The B-1's ability to deliver high volumes of firepower makes it a valuable asset in both strategic and tactical roles.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of Mach 1.2 and a maximum range of around 6,000 miles, the B-1 is capable of conducting long-duration missions with the support of aerial refueling. Its variable-sweep wing design allows for high-speed performance and efficient cruise capabilities, making it a formidable platform for both strategic and conventional bombing missions.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The B-1 Lancer has played a crucial role in various military operations, providing significant strike capabilities and demonstrating its effectiveness in delivering precision munitions. Its advanced electronic warfare systems and long-range capabilities continue to make it a vital component of the U.S. Air Force's strategic bomber fleet.</p>
+                      </div>
+                  </section>
+                  
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS B-2' %}
+
+                    <header>
+                      <h1>B-2 Spirit</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="B-2 Spirit">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> Various nuclear and conventional bombs</p>
+                          <p><strong>Secondary Armament:</strong> None</p>
+                          <p><strong>Crew:</strong> 2 pilots</p>
+                          <p><strong>Speed:</strong> Approximately 560 mph (900 km/h)</p>
+                          <p><strong>Range:</strong> Over 6,000 miles (9,656 km)</p>
+                          <p><strong>Features:</strong> Stealth technology, long-range capability, and advanced avionics</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The B-2 Spirit, also known as the Stealth Bomber, is a strategic bomber with stealth capabilities, developed by Northrop Grumman. The B-2 is designed for long-range missions and is capable of delivering both nuclear and conventional ordnance.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The B-2 Spirit can carry a wide range of munitions, including precision-guided bombs and nuclear weapons. Its stealth technology allows it to penetrate heavily defended airspace and deliver its payload with high precision.</p>
+                          
+                          <h3>Stealth Technology</h3>
+                          <p>The B-2 is renowned for its stealth capabilities, featuring a unique flying wing design and advanced materials that reduce its radar cross-section. This allows it to evade detection by enemy radar and conduct missions with a lower risk of interception.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately 560 mph (900 km/h) and a range exceeding 6,000 miles (9,656 km), the B-2 Spirit is capable of conducting long-range missions without the need for frequent refueling. Its endurance and stealth make it a key asset in strategic air operations.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>Since its introduction, the B-2 Spirit has been a vital component of the United States' strategic bomber fleet. Its ability to deliver precision strikes while evading radar detection makes it a valuable tool for modern military operations, especially in scenarios requiring deep penetration into enemy territory.</p>
+                      </div>
+                  </section>
+                  
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS B-52H Stratofortress' %}
+
+                    <header>
+                      <h1>B-52H Stratofortress</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="B-52H Stratofortress">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> Up to 20,000 pounds (9,000 kg) of bombs</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-ground missiles, including AGM-86 Air-Launched Cruise Missile (ALCM)</p>
+                          <p><strong>Crew:</strong> 5 (pilot, co-pilot, radar navigator, and two weapon systems officers)</p>
+                          <p><strong>Speed:</strong> Approximately 650 mph (1,046 km/h)</p>
+                          <p><strong>Range:</strong> Over 8,800 miles (14,160 km) with aerial refueling</p>
+                          <p><strong>Features:</strong> Long-range strategic capabilities, advanced avionics, and payload flexibility</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                          
+                          <h3>Introduction</h3>
+                          <p>The B-52H Stratofortress is a long-range, subsonic, jet-powered strategic bomber developed by Boeing. It has been a vital component of the U.S. Air Force's strategic deterrence and global strike capabilities since its introduction. The B-52H is known for its ability to deliver a wide range of ordnance with great accuracy over long distances.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The B-52H can carry a diverse array of munitions, including up to 20,000 pounds (9,000 kg) of bombs. This includes conventional bombs, cluster munitions, and precision-guided munitions. Its ability to carry large payloads makes it a formidable asset in strategic bombing missions.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary bomb load, the B-52H can be equipped with air-to-ground missiles such as the AGM-86 Air-Launched Cruise Missile (ALCM), providing it with extended reach and precision strike capabilities. The aircraft's design allows for flexibility in payload configuration and mission profiles.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of around 650 mph (1,046 km/h) and a range exceeding 8,800 miles (14,160 km) when equipped with aerial refueling, the B-52H is capable of executing long-duration missions. Its strategic range and endurance make it ideal for global strike operations and sustained deterrence missions.</p>
+                          
+                          <h3>Operational
+                  
+                   
+                    {% elif predict == 'FOUND THIS IMAGE IS C2. Source: JP 1' %}
+
+                    <header>
+                      <h1>JP 1 Aircraft Details</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="JP 1 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Close Air Support (CAS)</p>
+                          <p><strong>Primary Armament:</strong> GAU-8/A Avenger 30mm cannon</p>
+                          <p><strong>Secondary Armament:</strong> Variety of bombs and rockets, including AGM-65 Maverick missiles</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately 450 mph (724 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,500 miles (4,023 km) with drop tanks</p>
+                          <p><strong>Features:</strong> Armor protection for pilot and critical systems, dual-engine redundancy, and high maneuverability</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                          <h3>Introduction</h3>
+                          <p>The JP 1 aircraft, classified as C2, is designed primarily for close air support (CAS) of ground forces. Developed to excel in rugged combat environments, the JP 1 combines exceptional durability with advanced capabilities to perform effectively in various operational contexts.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The aircraft is equipped with a powerful primary armament, ideal for engaging enemy ground targets. Its advanced weaponry is a key feature, providing formidable firepower for a range of military applications.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary armament, the JP 1 can be equipped with a range of secondary weapons, including guided missiles and various bombs. This versatility enhances its effectiveness across different mission profiles.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With impressive speed and a substantial operational range, the JP 1 is well-suited for extended missions. Its design supports sustained operations, making it a valuable asset for close support roles.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The JP 1 has proven to be a vital asset in numerous conflicts, showcasing its effectiveness in providing critical support to ground troops and engaging various threats. Its continued relevance in modern military operations underscores its strategic value.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS C-17A Globemaster' %}
+
+                    <header>
+                      <h1>C-17A Globemaster III</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="C-17A Globemaster III">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Airlift</p>
+                          <p><strong>Primary Armament:</strong> None</p>
+                          <p><strong>Secondary Armament:</strong> None</p>
+                          <p><strong>Crew:</strong> 3 (Pilot, Co-pilot, Loadmaster)</p>
+                          <p><strong>Speed:</strong> Approximately 518 mph (834 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,400 miles (3,862 km) with maximum payload</p>
+                          <p><strong>Features:</strong> Large cargo hold, advanced avionics, and ability to operate from short and unpaved airstrips</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+              
+                          <h3>Introduction</h3>
+                          <p>The C-17A Globemaster III is a large military transport aircraft developed by McDonnell Douglas (now Boeing). It is used by the United States Air Force and is known for its remarkable cargo capabilities and versatility in strategic airlift missions.</p>
+                          
+                          <h3>Primary and Secondary Armament</h3>
+                          <p>Unlike many military aircraft, the C-17A does not carry armament. Its role is primarily focused on transporting large and heavy cargo, including military equipment, humanitarian supplies, and even large vehicles.</p>
+                          
+                          <h3>Versatility and Cargo Capabilities</h3>
+                          <p>The C-17A is renowned for its ability to transport oversized cargo and operate from a variety of airfields, including those that are unpaved or have limited facilities. Its large cargo hold and rear ramp enable rapid loading and unloading of heavy equipment.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a cruising speed of approximately 518 mph (834 km/h) and a maximum range of about 2,400 miles (3,862 km) with full payload, the C-17A can perform long-distance missions while carrying substantial loads. This makes it a crucial asset for rapid global mobility and strategic airlift.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The C-17A Globemaster III has played a vital role in various military operations and humanitarian missions. Its ability to transport large quantities of cargo efficiently and operate from a wide range of airstrips enhances its strategic value and operational flexibility.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS C-130J/J-30' %}
+
+                    <header>
+                      <h1>C-130J/J-30 Hercules</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="C-130J/J-30 Hercules">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Tactical Airlift</p>
+                          <p><strong>Primary Armament:</strong> None (used for transport and supply missions)</p>
+                          <p><strong>Crew:</strong> 3 pilots, up to 6 additional crew members</p>
+                          <p><strong>Speed:</strong> Approximately 336 mph (541 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,500 miles (4,023 km) with standard fuel tanks</p>
+                          <p><strong>Features:</strong> Capable of performing air drops, operations from short and unpaved airstrips, and carrying large cargo</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+              
+                          <h3>Introduction</h3>
+                          <p>The C-130J Hercules is a versatile military transport aircraft used for a wide range of missions including tactical airlift, humanitarian relief, and aeromedical evacuation. Developed by Lockheed Martin, the C-130J is an upgraded version of the iconic C-130 Hercules, incorporating advanced avionics, improved engines, and a redesigned wing to enhance performance and efficiency.</p>
+                          
+                          <h3>Primary Role and Armament</h3>
+                          <p>The C-130J does not have a primary armament as it is primarily used for transport and logistics missions. It is equipped to carry personnel, equipment, and supplies in a variety of roles including air dropping and strategic airlift. Its design allows it to perform a wide array of missions without the need for offensive armament.</p>
+                          
+                          <h3>Versatility and Features</h3>
+                          <p>One of the standout features of the C-130J is its ability to operate from short and unpaved airstrips, making it highly versatile for various environments. The aircraft is capable of performing air drops of troops and cargo, and its large cargo hold can accommodate various types of cargo including large vehicles and helicopters. The C-130J also has advanced avionics and automation that improve operational efficiency and safety.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a cruising speed of approximately 336 mph (541 km/h) and a range of around 2,500 miles (4,023 km), the C-130J is well-suited for long-range transport missions. Its robust design and capabilities enable it to support a wide range of operations, from tactical airlift to humanitarian missions.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The C-130J Hercules has been a valuable asset to various air forces around the world, demonstrating its effectiveness in delivering critical supplies and personnel to areas in need. Its continued use underscores its role as a key component of military and humanitarian operations globally.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS EF2000  (F-2000A)' %}
+
+                    <header>
+                      <h1>EF2000 (F-2000A) Typhoon</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="EF2000 (F-2000A) Typhoon">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> 27mm Mauser BK-27 cannon</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-air missiles (e.g., AIM-120 AMRAAM), air-to-ground missiles (e.g., Storm Shadow)</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (1,550 mph or 2,500 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,800 miles (2,900 km) with external fuel tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics, thrust-vectoring engines, and stealth capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The EF2000, commonly known as the Eurofighter Typhoon, is a state-of-the-art multirole fighter aircraft developed by a consortium of European aerospace manufacturers. It is designed to perform a wide range of missions, including air superiority, ground attack, and reconnaissance. The Typhoon is recognized for its advanced technology and high performance, making it a key asset in modern air forces.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The EF2000 is equipped with a 27mm Mauser BK-27 cannon, providing it with powerful close-range fire capabilities. The aircraft is also capable of carrying a variety of air-to-air and air-to-ground missiles, such as the AIM-120 AMRAAM and Storm Shadow, enhancing its versatility and effectiveness in different combat scenarios.</p>
+                          
+                          <h3>Advanced Technology</h3>
+                          <p>One of the notable features of the EF2000 is its advanced avionics and sensors, which include a digital fly-by-wire control system and a sophisticated radar system. The Typhoon also boasts thrust-vectoring engines, which contribute to its exceptional maneuverability and agility in aerial combat. Additionally, the aircraft incorporates stealth technology to reduce its radar cross-section and enhance its survivability in hostile environments.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately Mach 2 and a range of around 1,800 miles (2,900 km) with external fuel tanks, the EF2000 is capable of conducting long-range missions and maintaining high-speed operations. Its combination of speed, range, and advanced technology makes it a formidable asset in both air-to-air and air-to-ground roles.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The EF2000 has been a significant addition to the air forces of several European countries, providing them with a cutting-edge multirole fighter that excels in various combat scenarios. Its advanced capabilities and versatility ensure its continued relevance in modern military operations and its role as a key component of European defense strategy.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS F4 Defense' %}
+                    
+                    <header>
+                      <h1>F-4 Phantom II</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-4 Phantom II">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> Varies by model; typically includes M61 Vulcan 20mm cannon</p>
+                          <p><strong>Secondary Armament:</strong> Variety of air-to-air and air-to-ground missiles, including AIM-7 Sparrow, AIM-9 Sidewinder, and various bombs</p>
+                          <p><strong>Crew:</strong> 2 (pilot and radar intercept officer)</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2.2 (1,450 mph, 2,334 km/h)</p>
+                          <p><strong>Range:</strong> About 1,380 miles (2,220 km) with external fuel tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics for its time, variable-sweep wings, and high-speed performance</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-4 Phantom II is a tandem two-seat, twin-engine, all-weather, long-range supersonic jet interceptor and fighter-bomber originally developed by McDonnell Aircraft. Known for its versatility and high performance, the F-4 has seen extensive service in multiple roles across numerous conflicts.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F-4 Phantom II features a variety of armament options, including the M61 Vulcan 20mm cannon mounted in the nose. It can carry a wide array of air-to-air and air-to-ground munitions, allowing it to engage a broad spectrum of targets.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The aircraft’s versatility is highlighted by its ability to carry numerous types of missiles and bombs. The F-4 Phantom II has been equipped with various guided missiles, including the AIM-7 Sparrow and AIM-9 Sidewinder, and can carry bombs for ground attack missions. Its design includes advanced avionics and variable-sweep wings that provide a balance of speed and maneuverability.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately Mach 2.2 and a range of around 1,380 miles with external fuel tanks, the F-4 Phantom II excels in high-speed and long-range operations. Its performance characteristics make it suitable for both air superiority and ground attack roles.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F-4 Phantom II has played a significant role in various military operations worldwide, demonstrating its effectiveness as a multirole fighter. Its service history includes use by multiple air forces and navies, showcasing its adaptability and effectiveness in diverse combat environments.</p>
+                      </div>
+                  </section>
+                    {% elif predict == 'FOUND THIS IMAGE IS F-14 Tomcat' %}
+
+                    <header>
+                      <h1>F-14 Tomcat</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-14 Tomcat">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Air Superiority Fighter</p>
+                          <p><strong>Primary Armament:</strong> AIM-54 Phoenix, AIM-7 Sparrow, AIM-9 Sidewinder missiles</p>
+                          <p><strong>Secondary Armament:</strong> Various bombs and missiles</p>
+                          <p><strong>Crew:</strong> 2 (pilot and radar intercept officer)</p>
+                          <p><strong>Speed:</strong> Approximately 1,550 mph (2,494 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,600 miles (2,575 km)</p>
+                          <p><strong>Features:</strong> Variable-sweep wing design, advanced radar systems, and dual-engine configuration</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-14 Tomcat is a variable-sweep wing, twin-engine, two-seat fighter aircraft developed by Grumman Aerospace. It was primarily designed for air superiority and fleet defense. The F-14 is known for its distinctive variable-sweep wings, which provide excellent performance in a wide range of speeds and flight regimes.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F-14 is equipped with a variety of air-to-air missiles including the AIM-54 Phoenix, AIM-7 Sparrow, and AIM-9 Sidewinder. The AIM-54 Phoenix is particularly notable for its long-range capability, allowing the F-14 to engage multiple targets at significant distances.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary missiles, the F-14 can carry a range of bombs and other ordnance for ground attack missions. Its variable-sweep wings enhance its versatility, allowing it to adapt to different mission profiles, from high-speed intercepts to slower, more maneuverable engagements.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of around 1,550 mph (2,494 km/h) and a combat radius of approximately 500 miles (800 km), the F-14 is capable of rapid response and long-range missions. Its variable-sweep wings provide exceptional performance across different flight speeds, making it a versatile platform for both air superiority and strike roles.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F-14 Tomcat served as a key asset in the U.S. Navy's fleet for decades, providing crucial air defense and strike capabilities. Its advanced avionics and weaponry made it a formidable adversary and a versatile platform for a wide range of missions. The F-14's legacy continues to be celebrated by aviation enthusiasts and military historians alike.</p>
+                      </div>
+                  </section>
+                   
+                    {% elif predict == 'FOUND THIS IMAGE IS F-15' %}
+
+                    <header>
+                      <h1>F-15 Eagle</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-15 Eagle">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Air Superiority Fighter</p>
+                          <p><strong>Primary Armament:</strong> Various air-to-air missiles (e.g., AIM-7 Sparrow, AIM-120 AMRAAM)</p>
+                          <p><strong>Secondary Armament:</strong> Optionally equipped with air-to-ground munitions</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2.5 (1,650 mph, 2,650 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,400 miles (3,860 km) with external fuel tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics, thrust vectoring capabilities (in later models), and high maneuverability</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-15 Eagle is a highly capable air superiority fighter developed by McDonnell Douglas (now part of Boeing). It is designed to establish and maintain air dominance by defeating enemy aircraft in combat. Known for its speed, agility, and advanced avionics, the F-15 has been a cornerstone of air combat for several decades.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F-15 is equipped with a variety of air-to-air missiles, including the AIM-7 Sparrow and AIM-120 AMRAAM. These missiles provide the F-15 with a robust capability to engage and destroy enemy aircraft at various ranges. The aircraft also has an M61A1 20mm cannon for close-in combat.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>While primarily an air superiority fighter, the F-15 can also be equipped with air-to-ground munitions, allowing it to perform strike missions when required. Its versatility is enhanced by its advanced radar and avionics systems, which provide superior situational awareness and targeting capabilities.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>The F-15's maximum speed of Mach 2.5 (approximately 1,650 mph or 2,650 km/h) and its operational range of around 2,400 miles (3,860 km) with external fuel tanks enable it to conduct long-range missions and engage adversaries at high speeds. Its high maneuverability and advanced flight control systems make it a formidable opponent in aerial dogfights.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F-15 Eagle has seen extensive service with the U.S. Air Force and several other air forces around the world. It has played a key role in various conflicts, including the Gulf War and ongoing operations in the Middle East. Its continued evolution and modernization ensure that it remains a vital asset in maintaining air superiority.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS F-16 Fighting Falcon' %}
+                    
+                    <header>
+                      <h1>F-16 Fighting Falcon</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-16 Fighting Falcon">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> M61A1 Vulcan 20mm cannon</p>
+                          <p><strong>Secondary Armament:</strong> Variety of air-to-air and air-to-ground missiles, including AIM-120 AMRAAM and AGM-65 Maverick</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (1,320 mph, 2,120 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,280 miles (3,670 km) with drop tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics, digital fly-by-wire system, and high maneuverability</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-16 Fighting Falcon is a versatile, multirole fighter aircraft developed by General Dynamics. It is known for its agility, advanced avionics, and high-performance capabilities. The F-16 has been widely used by air forces around the world and is a prominent example of modern fighter technology.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F-16 is equipped with the M61A1 Vulcan cannon, a 20mm rotary cannon capable of firing up to 6,000 rounds per minute. This armament provides the F-16 with significant close-range firepower. In addition, it can carry a variety of missiles and bombs, making it effective in both air-to-air and air-to-ground combat scenarios.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The F-16's versatility is demonstrated by its ability to carry a wide range of weapons, including air-to-air missiles like the AIM-120 AMRAAM and air-to-ground missiles like the AGM-65 Maverick. This flexibility allows it to perform multiple roles, including air superiority, ground attack, and reconnaissance missions. The aircraft’s advanced avionics and fly-by-wire system enhance its combat effectiveness and handling.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately Mach 2 and a range of around 2,280 miles when equipped with external fuel tanks, the F-16 is well-suited for both air superiority and long-range strike missions. Its high speed and agility make it effective in a variety of combat situations, while its advanced systems contribute to its overall performance and mission effectiveness.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F-16 Fighting Falcon has been a crucial asset in numerous conflicts and operations since its introduction. Its combination of speed, versatility, and advanced technology has made it a key component of modern air forces. Its continued service reflects its significant impact and adaptability in evolving military scenarios.</p>
+                      </div>
+                  </section>
+                    {% elif predict == 'FOUND THIS IMAGE IS F/A-18' %}
+
+                    <header>
+                      <h1>F/A-18 Hornet</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F/A-18 Hornet">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> M61A2 20mm cannon</p>
+                          <p><strong>Secondary Armament:</strong> Variety of air-to-air and air-to-ground missiles, including AIM-120 AMRAAM, AIM-9 Sidewinder, and precision-guided bombs</p>
+                          <p><strong>Crew:</strong> 1-2 (pilot and weapon systems officer)</p>
+                          <p><strong>Speed:</strong> Approximately 1,190 mph (1,915 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,250 miles (3,620 km) with external fuel tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics, carrier-capable, multi-role versatility</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F/A-18 Hornet is a versatile multirole fighter designed for both air superiority and ground attack missions. Developed by McDonnell Douglas (now Boeing) and Northrop Grumman, the F/A-18 is used by the U.S. Navy, Marine Corps, and several allied nations. Known for its carrier-capable design and multi-role versatility, it plays a critical role in modern naval aviation.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F/A-18 is equipped with an M61A2 20mm rotary cannon, which provides significant firepower for both air-to-air and air-to-ground combat. This cannon, along with the aircraft's advanced avionics and targeting systems, enhances its effectiveness in engaging various types of targets.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary cannon, the F/A-18 can carry a wide array of air-to-air and air-to-ground munitions. These include AIM-120 AMRAAM and AIM-9 Sidewinder missiles for air superiority, as well as precision-guided bombs and rockets for ground attack missions. This versatility makes the F/A-18 a highly adaptable platform for various combat scenarios.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately 1,190 mph (1,915 km/h) and a range of about 2,250 miles (3,620 km) when equipped with external fuel tanks, the F/A-18 can perform extended missions. Its high speed and advanced avionics enable it to excel in both offensive and defensive roles, making it a key asset in air combat operations.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F/A-18 Hornet has been a critical component of naval aviation, demonstrating its effectiveness in a variety of conflicts and missions. Its carrier capability, combined with its multirole versatility, ensures its continued relevance in modern military operations and its ability to provide comprehensive air and ground support.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS F-22' %}
+                    
+                    <header>
+                      <h1>F-22 Raptor</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-22 Raptor">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Air Superiority Fighter</p>
+                          <p><strong>Primary Armament:</strong> 20mm M61A2 Vulcan cannon</p>
+                          <p><strong>Secondary Armament:</strong> Up to 6 air-to-air missiles, including AIM-120 AMRAAM and AIM-9 Sidewinder</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (1,320 mph or 2,124 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,839 miles (2,960 km) with internal fuel</p>
+                          <p><strong>Features:</strong> Stealth technology, advanced avionics, supercruise capability, and advanced maneuverability</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-22 Raptor is an advanced, fifth-generation air superiority fighter developed by Lockheed Martin. It is designed to maintain air dominance and conduct a variety of missions including intelligence, surveillance, and reconnaissance. Known for its stealth capabilities, the F-22 can operate effectively in contested airspace and is considered one of the most advanced fighter aircraft in the world.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F-22 is equipped with a 20mm M61A2 Vulcan cannon, which provides it with significant close-range firepower. In addition to the cannon, it can carry up to six advanced air-to-air missiles, such as the AIM-120 AMRAAM and AIM-9 Sidewinder, enabling it to engage multiple targets effectively.</p>
+                          
+                          <h3>Stealth and Avionics</h3>
+                          <p>One of the key features of the F-22 is its stealth technology, which reduces its radar cross-section and allows it to operate undetected by enemy radar systems. The aircraft also boasts advanced avionics, including a sophisticated radar system and electronic warfare capabilities, enhancing its situational awareness and combat effectiveness.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>The F-22 can achieve speeds of up to Mach 2 (1,320 mph or 2,124 km/h) and has a range of approximately 1,839 miles (2,960 km) with internal fuel. Its supercruise capability allows it to fly at supersonic speeds without using afterburners, improving efficiency and reducing heat signature.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F-22 Raptor has set new standards for air superiority with its combination of speed, stealth, and advanced systems. Its operational capabilities make it a critical asset for maintaining air dominance and addressing a variety of threats in modern combat scenarios.</p>
+                      </div>
+                  </section>
+                    {% elif predict == 'FOUND THIS IMAGE IS F-35 strengthens national security' %}
+                    
+                    <header>
+                      <h1>F-35 Lightning II</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-35 Lightning II">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Stealth Fighter</p>
+                          <p><strong>Primary Armament:</strong> Varies by variant, typically includes a combination of air-to-air and air-to-ground missiles, and a 25mm cannon</p>
+                          <p><strong>Secondary Armament:</strong> Precision-guided munitions, including Joint Direct Attack Munitions (JDAMs), and various bombs and missiles</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 1.6 (1,200 mph or 1,930 km/h)</p>
+                          <p><strong>Range:</strong> Over 1,380 miles (2,220 km) with internal fuel</p>
+                          <p><strong>Features:</strong> Advanced stealth capabilities, integrated avionics, and network-centric warfare capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-35 Lightning II is a family of fifth-generation multirole stealth fighters developed by Lockheed Martin. It is designed to perform a variety of missions including air superiority, strike, and reconnaissance. The F-35's advanced stealth technology and sophisticated avionics make it a key asset in modern air combat.</p>
+                  
+                          <h3>Primary Armament</h3>
+                          <p>The F-35 is equipped with a variety of advanced weaponry. The aircraft's primary armament includes a 25mm cannon and various air-to-air and air-to-ground missiles. The choice of munitions varies depending on the mission and the specific variant of the F-35.</p>
+                  
+                          <h3>Stealth and Avionics</h3>
+                          <p>One of the defining features of the F-35 is its stealth capability, which includes advanced radar-absorbing materials and design features that reduce its radar cross-section. The F-35's avionics suite provides comprehensive situational awareness and integrates multiple sensors and systems, enhancing its combat effectiveness and survivability.</p>
+                  
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately Mach 1.6 and a combat range of over 1,380 miles, the F-35 is designed for long-duration missions. Its advanced propulsion system and aerodynamic design contribute to its high performance and maneuverability in various combat scenarios.</p>
+                  
+                          <h3>Operational Impact</h3>
+                          <p>The F-35 Lightning II represents a significant leap in fighter aircraft technology, combining stealth, advanced avionics, and multirole capabilities. Its deployment has enhanced national security and provided a substantial advantage in modern air warfare, showcasing its versatility and effectiveness in a range of military operations.</p>
+                      </div>
+                  </section>
+                    {% elif predict == 'FOUND THIS IMAGE IS F117' %}
+
+                    <header>
+                      <h1>F-117 Nighthawk</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="F-117 Nighthawk">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Stealth Attack Aircraft</p>
+                          <p><strong>Primary Armament:</strong> Laser-guided bombs (GBU-12 Paveway II, GBU-27, and GBU-10)</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately 620 mph (1,000 km/h)</p>
+                          <p><strong>Range:</strong> About 800 miles (1,287 km)</p>
+                          <p><strong>Features:</strong> Advanced stealth technology, low observable design, and integrated avionics</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The F-117 Nighthawk, often referred to as the "Stealth Fighter," is a pioneering stealth attack aircraft developed by Lockheed's Skunk Works. It is renowned for its unique, angular design that minimizes radar cross-section, allowing it to penetrate enemy defenses undetected.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The F-117 is equipped with precision-guided munitions, including laser-guided bombs like the GBU-12 Paveway II, GBU-27, and GBU-10. These weapons enable the F-117 to engage and destroy high-value targets with exceptional accuracy, even in heavily defended environments.</p>
+                          
+                          <h3>Stealth and Design</h3>
+                          <p>One of the key features of the F-117 is its stealth technology, which includes its distinctive shape and radar-absorbing materials. The aircraft's design minimizes its radar signature and infrared emissions, making it extremely difficult to detect by enemy radar systems. This capability allows the F-117 to conduct precision strikes with a high degree of survivability.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately 620 mph (1,000 km/h) and a range of about 800 miles (1,287 km), the F-117 is designed for stealthy, high-precision missions. Its operational range and performance characteristics make it suitable for deep-penetration strikes against heavily defended targets.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The F-117 Nighthawk has been a significant asset in modern warfare, demonstrating the effectiveness of stealth technology in combat operations. Its ability to deliver precision strikes while remaining largely undetectable has reshaped the conduct of air warfare and provided a critical edge in various military engagements.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS H6' %}
+
+                    <header>
+                      <h1>H6 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="H6 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> [Role]</p>
+                          <p><strong>Primary Armament:</strong> [Primary Armament]</p>
+                          <p><strong>Secondary Armament:</strong> [Secondary Armament]</p>
+                          <p><strong>Crew:</strong> [Number of Crew]</p>
+                          <p><strong>Speed:</strong> [Speed]</p>
+                          <p><strong>Range:</strong> [Range]</p>
+                          <p><strong>Features:</strong> [Features]</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                          
+                          <h3>Introduction</h3>
+                          <p>[Introduction]</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>[Primary Armament Description]</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>[Versatility and Armament Description]</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>[Performance and Range Description]</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>[Operational Impact Description]</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS J10' %}
+
+                    <header>
+                      <h1>J-10 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="J-10 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> Various air-to-air and air-to-ground missiles</p>
+                          <p><strong>Secondary Armament:</strong> Bombs, including precision-guided munitions</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (1,522 mph or 2,448 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,200 miles (1,930 km) with external fuel tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics, radar-absorbing materials, and high agility</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The J-10 is a Chinese multirole fighter aircraft developed by Chengdu Aircraft Corporation. It is designed to perform a variety of roles, including air superiority, ground attack, and reconnaissance missions. The J-10 is known for its advanced avionics and aerodynamic design, making it a versatile and effective platform in modern combat.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The J-10 is equipped with a range of air-to-air and air-to-ground missiles, providing it with significant offensive capabilities. It features an advanced radar system and electronic warfare equipment, allowing it to engage multiple targets effectively.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary armament, the J-10 can carry a variety of bombs, including precision-guided munitions. This versatility makes it suitable for both air superiority and ground attack missions. The aircraft’s design incorporates advanced materials and technologies, including radar-absorbing materials to reduce its radar cross-section.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately Mach 2 (1,522 mph or 2,448 km/h) and a range of about 1,200 miles (1,930 km) with external fuel tanks, the J-10 is well-suited for both air combat and extended missions. Its high agility and speed enhance its effectiveness in various combat scenarios.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The J-10 has been a key component of the People's Liberation Army Air Force (PLAAF), demonstrating its capabilities in both domestic and international exercises. Its advanced technologies and versatility make it a crucial asset in modern aerial warfare.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS J20' %}
+
+                    <header>
+                      <h1>J-20 Mighty Dragon</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="J-20 Mighty Dragon">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Stealth Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> Air-to-air missiles (AA-12, PL-15)</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-ground missiles and bombs</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Mach 2.0+ (approximately 1,550 mph or 2,500 km/h)</p>
+                          <p><strong>Range:</strong> Approximately 1,200 miles (1,930 km)</p>
+                          <p><strong>Features:</strong> Advanced stealth technology, integrated avionics, long-range radar, and electronic warfare capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The J-20 Mighty Dragon is a Chinese stealth multirole fighter developed by Chengdu Aerospace Corporation. It represents China's entry into the fifth-generation fighter category, featuring advanced stealth capabilities and cutting-edge technology designed to compete with other modern fighters in the global arena.</p>
+                  
+                          <h3>Primary Armament</h3>
+                          <p>The J-20 is equipped with a range of advanced air-to-air missiles, including the AA-12 and PL-15, providing it with significant capabilities for both engaging and defending against aerial threats. The aircraft’s internal weapon bays are designed to enhance its stealth characteristics by minimizing radar cross-section.</p>
+                  
+                          <h3>Versatility and Armament</h3>
+                          <p>Beyond its primary air-to-air role, the J-20 is capable of carrying various air-to-ground munitions, making it versatile in different combat scenarios. Its design incorporates state-of-the-art avionics and electronic warfare systems, contributing to its effectiveness in both offensive and defensive operations.</p>
+                  
+                          <h3>Performance and Range</h3>
+                          <p>The J-20 boasts impressive speed capabilities, with a top speed exceeding Mach 2.0, making it one of the fastest aircraft in its class. Its operational range of approximately 1,200 miles (1,930 km) ensures it can conduct extended missions and maintain a strategic presence over significant distances.</p>
+                  
+                          <h3>Operational Impact</h3>
+                          <p>As a flagship in China's fighter jet fleet, the J-20 plays a critical role in enhancing the country's air combat capabilities. Its advanced stealth and sensor technologies provide a strategic advantage, making it a significant asset in modern aerial warfare and defense operations.</p>
+                      </div>
+                  </section> 
+
+                    {% elif predict == 'FOUND THIS IMAGE IS JAS39' %}
+
+                    <header>
+                      <h1>JAS39 Gripen</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="JAS39 Gripen">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multi-role Fighter</p>
+                          <p><strong>Primary Armament:</strong> 27mm Mauser BK-27 cannon</p>
+                          <p><strong>Secondary Armament:</strong> Various air-to-air and air-to-ground missiles, including Rb 15 and Rb 99</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (about 1,320 mph or 2,124 km/h)</p>
+                          <p><strong>Range:</strong> Around 800 miles (1,287 km) with internal fuel</p>
+                          <p><strong>Features:</strong> Advanced avionics, electronic warfare capabilities, and high agility</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The JAS39 Gripen is a versatile multi-role fighter aircraft developed by Saab, designed for a variety of missions including air superiority, ground attack, and reconnaissance. Known for its advanced avionics and agility, the Gripen offers high performance and adaptability in various combat scenarios.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Gripen is equipped with a 27mm Mauser BK-27 cannon, providing effective firepower for engaging air and ground targets. The aircraft's armament options also include a range of missiles and bombs, which enhance its operational versatility.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>One of the notable features of the Gripen is its capability to carry a wide array of air-to-air and air-to-ground weapons, such as the Rb 15 anti-ship missile and the Rb 99 air-to-air missile. This flexibility allows it to perform a broad range of missions with precision and effectiveness.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>The JAS39 Gripen can achieve speeds up to Mach 2 (approximately 1,320 mph or 2,124 km/h) and has a range of around 800 miles (1,287 km) with internal fuel. This performance makes it suitable for both long-range engagements and quick-response operations.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>Since its introduction, the Gripen has been a valuable asset for several air forces, providing advanced capabilities and flexibility in various operational contexts. Its modern design and technological features make it a competitive choice for contemporary aerial warfare.</p>
+                      </div>
+                  </section>
+                    
+  
+                    {% elif predict == 'FOUND THIS IMAGE IS JH7' %}  <header>
+                      <h1>JH7 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="JH7 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strike Fighter</p>
+                          <p><strong>Primary Armament:</strong> Various air-to-surface missiles, bombs</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-air missiles, machine guns</p>
+                          <p><strong>Crew:</strong> 2 pilots</p>
+                          <p><strong>Speed:</strong> Approximately 1,000 km/h (621 mph)</p>
+                          <p><strong>Range:</strong> Around 1,200 km (746 miles)</p>
+                          <p><strong>Features:</strong> Advanced avionics, radar systems, and electronic warfare capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The JH7, also known as the "Flounder," is a Chinese strike fighter aircraft developed by the Shenyang Aircraft Corporation. It is designed for precision strike missions and has been a key asset in the Chinese Air Force's inventory. The JH7 is known for its robust design and versatility in combat operations.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The JH7 is equipped with a range of air-to-surface missiles and bombs, making it effective for precision strikes against ground targets. Its primary armament includes various types of guided and unguided munitions, allowing it to engage a wide range of targets with high accuracy.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary strike capabilities, the JH7 can be armed with air-to-air missiles and machine guns for self-defense and air superiority roles. The aircraft's design incorporates advanced avionics and electronic warfare systems, enhancing its operational effectiveness and survivability in complex combat environments.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately 1,000 km/h (621 mph) and a range of around 1,200 km (746 miles), the JH7 is well-suited for both strike and reconnaissance missions. Its performance characteristics enable it to conduct sustained operations over a significant area, providing valuable support to ground forces.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The JH7 has played a significant role in modernizing the Chinese Air Force's strike capabilities. Its advanced systems and versatile armament make it a valuable asset in both peacetime and combat scenarios. The aircraft continues to be an important component of China's defense strategy.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Mirage2000' %}
+
+                    <header>
+                      <h1>Mirage 2000</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Mirage 2000">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> Variety of air-to-air and air-to-ground missiles</p>
+                          <p><strong>Secondary Armament:</strong> 30mm DEFA cannon</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (around 1,320 mph or 2,124 km/h)</p>
+                          <p><strong>Range:</strong> About 1,000 miles (1,600 km) with external fuel tanks</p>
+                          <p><strong>Features:</strong> Advanced avionics, multirole capability, and delta-wing design</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The Mirage 2000 is a multirole fighter aircraft developed by Dassault Aviation. It is designed to perform a wide range of missions including air superiority, ground attack, and reconnaissance. Known for its advanced avionics and high performance, the Mirage 2000 is a key asset in several air forces around the world.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Mirage 2000 is equipped with a variety of advanced air-to-air and air-to-ground missiles, allowing it to engage a wide range of targets. It is also armed with a 30mm DEFA cannon, which provides effective close-range combat capabilities.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The aircraft's versatility is highlighted by its ability to carry a diverse range of munitions, including the Magic and MICA missiles for air-to-air engagements, and the AS.30 and AGM-65 Maverick missiles for air-to-ground strikes. Its delta-wing design contributes to its agility and performance in various combat scenarios.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of around Mach 2 (approximately 1,320 mph or 2,124 km/h), the Mirage 2000 is a fast and agile aircraft. Its range of about 1,000 miles (1,600 km) with external fuel tanks allows it to conduct extended missions while maintaining a high level of operational effectiveness.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Mirage 2000 has been used extensively in various military operations, showcasing its versatility and effectiveness in multiple roles. Its advanced avionics and combat capabilities have made it a valuable asset for air forces around the world, continuing to serve in various capacities to this day.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS P3' %}
+
+                    <header>
+                      <h1>P-3 Orion</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="P-3 Orion">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Maritime Patrol and Anti-Submarine Warfare</p>
+                          <p><strong>Primary Armament:</strong> Torpedoes, depth charges, and anti-submarine rockets</p>
+                          <p><strong>Secondary Armament:</strong> Sonobuoys, radar systems, and electronic warfare equipment</p>
+                          <p><strong>Crew:</strong> Approximately 11 (including pilot, co-pilot, navigator, and sensor operators)</p>
+                          <p><strong>Speed:</strong> Approximately 340 mph (547 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,700 miles (4,300 km)</p>
+                          <p><strong>Features:</strong> Advanced sonar systems, long-range radar, and a robust airframe designed for extended maritime patrol missions</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The P-3 Orion is a four-engine turboprop maritime patrol aircraft developed by Lockheed. It is primarily used for anti-submarine warfare (ASW) and maritime surveillance. The P-3 is known for its advanced sensors and long endurance, which make it a critical asset in monitoring and protecting maritime interests.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The P-3 Orion is equipped with a variety of weapons and sensors for anti-submarine warfare. It can carry torpedoes, depth charges, and anti-submarine rockets. The aircraft is also outfitted with advanced sonar systems and sonar buoys to detect and track submarines.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary anti-submarine weapons, the P-3 can be equipped with a range of surveillance and reconnaissance equipment. This includes radar systems, electronic warfare equipment, and various sensors to gather intelligence and conduct maritime patrol operations.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately 340 mph (547 km/h) and a range of around 2,700 miles (4,300 km), the P-3 Orion is well-suited for long-duration maritime patrol missions. Its endurance allows it to cover vast areas of ocean and conduct sustained surveillance operations.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The P-3 Orion has been a key component of maritime patrol and anti-submarine operations for many years. Its advanced sensors and long-range capabilities have made it invaluable in protecting naval assets and conducting surveillance over large maritime regions.</p>
+                      </div>
+                  </section>
+                   
+                    {% elif predict == 'FOUND THIS IMAGE IS Passenger_Aircraft' %}
+                    
+                    <header>
+                      <h1>Passenger Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Passenger Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Passenger Transport</p>
+                          <p><strong>Primary Engine:</strong> [Engine Type]</p>
+                          <p><strong>Secondary Systems:</strong> [Additional Systems]</p>
+                          <p><strong>Crew:</strong> [Number of Crew]</p>
+                          <p><strong>Speed:</strong> Approximately [Speed] mph (km/h)</p>
+                          <p><strong>Range:</strong> Around [Range] miles (km)</p>
+                          <p><strong>Features:</strong> [Special Features]</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>[Introduction to the Passenger Aircraft, including its purpose, design, and capabilities.]</p>
+                          
+                          <h3>Primary Engine</h3>
+                          <p>[Description of the primary engine, including its specifications and performance.]</p>
+                          
+                          <h3>Versatility and Systems</h3>
+                          <p>[Description of additional systems and versatility, including any special features or configurations.]</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>[Details on the aircraft's performance, speed, and range, including any relevant metrics.]</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>[Information on the aircraft's role in passenger transport, its operational impact, and any significant contributions.]</p>
+                      </div>
+                  </section>
+                    {% elif predict == 'FOUND THIS IMAGE IS Rafale' %}
+
+                    <header>
+                      <h1>Rafale Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Rafale Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Fighter</p>
+                          <p><strong>Primary Armament:</strong> MICA, Meteor, and ASMP-A missiles</p>
+                          <p><strong>Secondary Armament:</strong> Various bombs including the AASM precision-guided munition</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 1.8 (around 1,390 mph or 2,240 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,000 miles (1,600 km) with standard fuel load</p>
+                          <p><strong>Features:</strong> Advanced avionics, stealth capabilities, and versatile weaponry</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The Rafale is a French multirole fighter aircraft designed and built by Dassault Aviation. It is known for its versatility, capable of performing a wide range of missions including air superiority, ground attack, and reconnaissance. The Rafale is renowned for its advanced avionics and agility, making it a key asset in the French Air Force and other international operators.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Rafale is equipped with a variety of advanced weaponry. Its primary armament includes the MICA and Meteor missiles for air-to-air combat, providing it with excellent capability to engage enemy aircraft at various ranges. Additionally, it can carry the ASMP-A nuclear missile for strategic deterrence.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The Rafale's versatility is evident in its ability to carry an array of precision-guided munitions. It is equipped to deploy bombs such as the AASM, which are used for precision strikes against ground targets. This flexibility allows the Rafale to adapt to different combat scenarios effectively.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately Mach 1.8 and a combat range of around 1,000 miles, the Rafale is designed for high-performance missions. Its advanced aerodynamics and powerful engines ensure superior speed and agility, enhancing its effectiveness in both air and ground combat roles.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Rafale has been a significant asset in modern aerial warfare, demonstrating its effectiveness in various conflict zones. Its advanced capabilities and versatility ensure it remains a crucial component of France's air power and an important player in international defense operations.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS RQ4' %}
+
+                    <header>
+                      <h1>RQ4 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="RQ4 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Unmanned Aerial Vehicle (UAV) for reconnaissance and surveillance</p>
+                          <p><strong>Primary Sensors:</strong> Synthetic Aperture Radar (SAR), Electro-Optical/Infrared (EO/IR) sensors</p>
+                          <p><strong>Crew:</strong> Unmanned</p>
+                          <p><strong>Speed:</strong> Approximately 300 mph (482 km/h)</p>
+                          <p><strong>Range:</strong> Up to 2,000 miles (3,220 km)</p>
+                          <p><strong>Features:</strong> Advanced sensor suite, high endurance, real-time data transmission</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+              
+                          <h3>Introduction</h3>
+                          <p>The RQ4 is an advanced unmanned aerial vehicle (UAV) designed for reconnaissance and surveillance missions. It is known for its high endurance and advanced sensor capabilities, making it a crucial asset for modern military and intelligence operations.</p>
+              
+                          <h3>Primary Sensors</h3>
+                          <p>The RQ4 is equipped with a variety of sensors, including Synthetic Aperture Radar (SAR) and Electro-Optical/Infrared (EO/IR) sensors. These sensors provide high-resolution imagery and real-time data, allowing for effective monitoring and reconnaissance.</p>
+              
+                          <h3>Versatility and Performance</h3>
+                          <p>The UAV’s versatility is demonstrated by its ability to perform a wide range of missions, from surveillance and reconnaissance to border patrol and intelligence gathering. Its high endurance allows it to remain airborne for extended periods, providing continuous coverage and data collection.</p>
+              
+                          <h3>Operational Impact</h3>
+                          <p>The RQ4 has significantly impacted modern military operations by providing real-time intelligence and surveillance. Its advanced capabilities contribute to enhanced situational awareness and operational efficiency, making it a valuable tool for defense and security agencies.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS SR71' %}
+
+                    <header>
+                      <h1>SR-71 Blackbird</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="SR-71 Blackbird">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Reconnaissance</p>
+                          <p><strong>Primary Armament:</strong> None</p>
+                          <p><strong>Crew:</strong> 2 (Pilot and Reconnaissance Systems Officer)</p>
+                          <p><strong>Speed:</strong> Approximately Mach 3.2 (2,193 mph or 3,529 km/h)</p>
+                          <p><strong>Range:</strong> Around 3,200 miles (5,150 km)</p>
+                          <p><strong>Features:</strong> Advanced stealth capabilities, high-speed reconnaissance, titanium construction</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The SR-71 Blackbird is a long-range, strategic reconnaissance aircraft developed by Lockheed's Skunk Works division. It is renowned for its exceptional speed and altitude capabilities, allowing it to conduct high-speed, high-altitude reconnaissance missions. The SR-71's unique design and advanced technology made it one of the most advanced aircraft of its time.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The SR-71 Blackbird was designed primarily for reconnaissance and did not carry any offensive weapons. Its primary function was to gather intelligence through advanced cameras and sensors, and its impressive speed and altitude allowed it to evade enemy interception.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The aircraft was equipped with advanced sensors and reconnaissance equipment. Its high-speed performance and ability to fly at altitudes above 85,000 feet allowed it to conduct strategic reconnaissance missions over enemy territory with minimal risk of interception.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately Mach 3.2 and a range of around 3,200 miles, the SR-71 was capable of covering vast distances quickly. Its performance capabilities were unmatched by other aircraft of its era, making it a vital asset for strategic intelligence gathering.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The SR-71 Blackbird played a crucial role in intelligence gathering during the Cold War and beyond. Its ability to fly at extreme speeds and altitudes allowed it to perform reconnaissance missions with unprecedented effectiveness. Despite its retirement, the SR-71 remains a symbol of cutting-edge aerospace technology and innovation.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Su25' %}
+
+                    <header>
+                      <h1>Su-25 Frogfoot</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Su-25 Frogfoot">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Close Air Support (CAS)</p>
+                          <p><strong>Primary Armament:</strong> 30mm GSh-30-2 cannon</p>
+                          <p><strong>Secondary Armament:</strong> Variety of bombs and rockets, including air-to-ground missiles</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately 350 mph (563 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,000 miles (1,609 km) with drop tanks</p>
+                          <p><strong>Features:</strong> Heavy armor protection, high durability, and ability to carry a wide range of munitions</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The Su-25 Frogfoot is a Russian-made twin-engine, subsonic ground-attack aircraft designed for close air support (CAS) missions. Developed by Sukhoi, the Su-25 is known for its robust construction and high survivability in hostile environments, making it an effective platform for supporting ground troops.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Su-25 is equipped with a powerful 30mm GSh-30-2 cannon, which is housed in the nose of the aircraft. This cannon provides the Su-25 with substantial firepower to engage ground targets, including armored vehicles and enemy positions. The aircraft's cannon is complemented by its ability to carry a variety of bombs and rockets for additional firepower.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary cannon, the Su-25 can carry a range of munitions, including precision-guided munitions and unguided bombs. This versatility allows it to perform a variety of missions, from close air support to interdiction. The aircraft's design includes heavy armor protection to safeguard the pilot and critical systems from enemy fire.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately 350 mph (563 km/h) and a range of around 1,000 miles (1,609 km) with external fuel tanks, the Su-25 is well-suited for extended combat missions. Its relatively slower speed and rugged design make it ideal for close support roles, enabling it to operate effectively in contested environments.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Su-25 Frogfoot has been a significant asset in numerous conflicts, providing critical close air support to ground forces. Its heavy armor and versatile armament make it a valuable platform for engaging ground targets and supporting military operations. The Su-25 continues to be used by various air forces around the world due to its durability and effectiveness.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Su34' %}
+
+                    <header>
+                      <h1>Su-34 Fullback</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Su-34 Fullback">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multi-role Fighter-Bomber</p>
+                          <p><strong>Primary Armament:</strong> 30mm 9A-623 cannon</p>
+                          <p><strong>Secondary Armament:</strong> Up to 8,000 kg of ordnance, including air-to-air and air-to-ground missiles</p>
+                          <p><strong>Crew:</strong> 2 (pilot and weapons systems officer)</p>
+                          <p><strong>Speed:</strong> Approximately 1,900 km/h (1,200 mph)</p>
+                          <p><strong>Range:</strong> Around 4,000 km (2,485 miles) with standard fuel load</p>
+                          <p><strong>Features:</strong> Advanced avionics, stealth features, and electronic warfare capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                          
+                          <h3>Introduction</h3>
+                          <p>The Su-34 Fullback is a Russian multi-role fighter-bomber designed for deep strike missions and tactical air support. Developed by Sukhoi, the Su-34 is known for its advanced avionics, high-speed performance, and versatility in carrying out a wide range of combat operations.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Su-34 is equipped with a 30mm 9A-623 cannon for close-in combat and has the capability to carry a wide variety of guided and unguided munitions. This includes air-to-air missiles for dogfighting and air-to-ground missiles for precision strikes against enemy targets.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>With its ability to carry up to 8,000 kg of ordnance, the Su-34 can be armed with an array of weapons, making it highly versatile in various combat scenarios. Its advanced targeting and navigation systems enhance its effectiveness in delivering precision strikes while minimizing collateral damage.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>The Su-34 boasts a top speed of approximately 1,900 km/h (1,200 mph) and has a combat range of around 4,000 km (2,485 miles). This extended range allows it to undertake long-duration missions and provide support over a broad area.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Su-34 has been a significant asset in the Russian Air Force, demonstrating its capability in both air superiority and strike roles. Its advanced systems and robust design make it a formidable platform for modern aerial combat and strategic operations.</p>
+                      </div>
+                  </section>
+                   
+                    {% elif predict == 'FOUND THIS IMAGE IS Su57' %}
+
+                    <header>
+                      <h1>Su-57 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Su-57 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multirole Stealth Fighter</p>
+                          <p><strong>Primary Armament:</strong> 1 x 30mm cannon, various air-to-air and air-to-ground missiles</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-air missiles like the R-77, air-to-ground missiles, and guided bombs</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (2,120 km/h or 1,320 mph)</p>
+                          <p><strong>Range:</strong> Around 3,500 km (2,175 miles)</p>
+                          <p><strong>Features:</strong> Stealth technology, advanced avionics, supercruise capability</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+              
+                          <h3>Introduction</h3>
+                          <p>The Su-57, also known as the T-50 PAK FA, is a fifth-generation multirole stealth fighter developed by Sukhoi. Designed to be a formidable competitor in the realm of modern air combat, the Su-57 incorporates advanced stealth technologies, supercruise capabilities, and cutting-edge avionics to achieve air superiority and execute a range of combat missions.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Su-57 is equipped with a 30mm cannon and has provisions for a variety of air-to-air and air-to-ground missiles. This includes advanced missiles like the R-77 for air superiority and precision-guided munitions for ground attack, enhancing its versatility in both air and ground engagements.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>Beyond its primary cannon, the Su-57's weapon systems include a variety of air-to-air missiles such as the R-77 and R-73, as well as a range of air-to-ground missiles and guided bombs. The aircraft's stealth design and advanced avionics systems ensure that it can conduct missions with reduced detection and increased operational effectiveness.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately Mach 2 and a combat range of around 3,500 km, the Su-57 is capable of extended missions with high-speed capabilities. Its supercruise ability allows it to maintain supersonic speeds without the need for afterburners, giving it an edge in both speed and efficiency.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Su-57 represents a leap forward in fighter technology, offering a blend of stealth, speed, and advanced weaponry. It is designed to challenge and overcome modern air defenses and provide a potent tool for achieving air superiority in future combat scenarios.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS TB2' %}
+
+                    <header>
+                      <h1>TB2 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="TB2 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Tactical Unmanned Aerial Vehicle (UAV)</p>
+                          <p><strong>Primary Armament:</strong> Various guided munitions, including laser-guided bombs</p>
+                          <p><strong>Secondary Armament:</strong> Payload options include surveillance and reconnaissance equipment</p>
+                          <p><strong>Crew:</strong> Unmanned (operated remotely)</p>
+                          <p><strong>Speed:</strong> Approximately 70-130 mph (113-209 km/h)</p>
+                          <p><strong>Range:</strong> Up to 150 km (93 miles) depending on payload and mission profile</p>
+                          <p><strong>Features:</strong> Advanced flight control systems, high-resolution camera systems, and long-endurance capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The TB2 is a tactical unmanned aerial vehicle (UAV) developed by Turkish Aerospace Industries. It is designed for a variety of missions, including reconnaissance, surveillance, and tactical strike operations. Known for its versatility and cost-effectiveness, the TB2 has been used extensively in various military operations.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The TB2 can be equipped with a range of guided munitions, including laser-guided bombs. This allows it to perform precision strikes against ground targets with high accuracy. Its payload capacity supports various types of ordnance, enhancing its operational flexibility.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary strike capabilities, the TB2 can carry various reconnaissance and surveillance equipment. This includes high-resolution cameras and sensors, which provide real-time intelligence and enhance its role in both tactical and strategic missions.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>The TB2 has a maximum speed of approximately 70-130 mph (113-209 km/h) and a range of up to 150 km (93 miles). Its endurance and flight characteristics make it suitable for extended missions, providing valuable intelligence and strike capabilities over a significant operational area.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The TB2 has proven to be an effective asset in modern warfare, offering significant advantages in terms of cost-efficiency and operational flexibility. Its deployment in various conflicts has demonstrated its capability to provide crucial reconnaissance and precision strike support, contributing to its growing adoption by military forces around the world.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Tornado' %}
+
+                    <header>
+                      <h1>Tornado Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Tornado Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Multi-role Combat Aircraft</p>
+                          <p><strong>Primary Armament:</strong> Various guided and unguided munitions including missiles, bombs, and rockets</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-air missiles and electronic warfare systems</p>
+                          <p><strong>Crew:</strong> 2 pilots</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (1,320 mph or 2,120 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,000 miles (1,600 km) with typical payload</p>
+                          <p><strong>Features:</strong> Variable-sweep wing design, advanced avionics, and high-speed capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                          
+                          <h3>Introduction</h3>
+                          <p>The Tornado Aircraft is a versatile, multi-role combat aircraft designed for a wide range of missions including ground attack, air superiority, and reconnaissance. Developed as a joint project between Germany, Italy, and the United Kingdom, the Tornado features a variable-sweep wing design that allows it to adapt its aerodynamic profile for different flight regimes.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Tornado is equipped with a range of advanced armaments including precision-guided munitions, such as laser-guided bombs and air-to-surface missiles. Its ability to carry a diverse array of munitions makes it highly effective in both offensive and defensive roles. The aircraft's weapon systems are integrated with advanced targeting and guidance technologies to enhance accuracy and effectiveness.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>The Tornado's variable-sweep wings provide it with exceptional versatility, enabling it to perform effectively at various speeds and altitudes. The aircraft can be armed with a variety of weapons, including air-to-air missiles for intercept missions and electronic warfare systems to counter enemy radar and missile threats. This flexibility allows it to adapt to changing combat scenarios and operational requirements.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately Mach 2 and a range of around 1,000 miles, the Tornado is capable of performing long-range missions at high speeds. Its variable-sweep wing design enhances its maneuverability and stability at different speeds, making it suitable for both high-speed interception and low-level attack missions.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Tornado Aircraft has been a key asset in various military operations, demonstrating its effectiveness in multiple roles. Its advanced avionics and weapon systems, combined with its adaptable design, have made it a valuable component of the air forces of its participating nations. The Tornado continues to play a significant role in modern combat and is recognized for its adaptability and high-performance capabilities.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Tu22M' %}
+
+                    <header>
+                      <h1>Tu-22M Backfire</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Tu-22M Backfire">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> Kh-22, Kh-15, and other missiles</p>
+                          <p><strong>Secondary Armament:</strong> Typically none</p>
+                          <p><strong>Crew:</strong> 4 (pilot, co-pilot, navigator, and weapons systems officer)</p>
+                          <p><strong>Speed:</strong> Approximately Mach 1.9 (1,280 mph, 2,060 km/h)</p>
+                          <p><strong>Range:</strong> About 4,500 miles (7,242 km) with standard fuel</p>
+                          <p><strong>Features:</strong> Variable-sweep wing, advanced avionics, and supersonic capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The Tu-22M, known by its NATO reporting name "Backfire," is a Soviet supersonic strategic bomber designed for long-range missions. Developed by Tupolev Design Bureau, the Tu-22M is notable for its variable-sweep wings and high-speed performance, making it a key component of Russia's strategic air force.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Tu-22M is equipped with a range of missiles, including the Kh-22 anti-ship missile and Kh-15 air-to-surface missiles. These weapons enable the aircraft to engage a variety of targets, from naval vessels to land-based installations. The aircraft's ability to carry and deploy these powerful munitions enhances its role as a long-range strike platform.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>Although primarily a missile carrier, the Tu-22M can also be fitted with different types of ordnance depending on mission requirements. The aircraft's variable-sweep wings allow for optimal performance at both high speeds and lower altitudes, providing flexibility in various operational scenarios. The Tu-22M's design incorporates advanced avionics and navigation systems to ensure effective mission execution.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately Mach 1.9 and a range of around 4,500 miles, the Tu-22M is capable of performing long-range strike missions without the need for frequent refueling. Its supersonic speed and long endurance make it suitable for strategic bombing roles, allowing it to cover significant distances and penetrate advanced air defenses.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Tu-22M has played a significant role in Soviet and later Russian strategic operations. Its advanced capabilities and long-range performance make it an important asset for projecting power and delivering precision strikes. The aircraft continues to serve in various roles, reflecting its enduring design and effectiveness in modern military operations.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Tu95' %}
+
+                    <header>
+                      <h1>Tu-95 Bear</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Tu-95 Bear">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> Various nuclear and conventional bombs</p>
+                          <p><strong>Secondary Armament:</strong> Air-to-air missiles and defensive systems</p>
+                          <p><strong>Crew:</strong> 6-7</p>
+                          <p><strong>Speed:</strong> Approximately 540 mph (870 km/h)</p>
+                          <p><strong>Range:</strong> Around 9,000 miles (14,484 km)</p>
+                          <p><strong>Features:</strong> Long-range capability, advanced avionics, and large payload capacity</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The Tu-95 Bear is a Soviet-designed strategic bomber, known for its distinctive propeller-driven engines and long-range capabilities. Developed by Tupolev, it remains one of the world's fastest propeller-driven aircraft and serves as a key component of the Russian strategic bomber fleet.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Tu-95 can be equipped with various types of bombs, including nuclear and conventional munitions. Its versatility in carrying different payloads makes it a significant asset in strategic operations, capable of delivering a wide range of ordnance.</p>
+                          
+                          <h3>Versatility and Armament</h3>
+                          <p>In addition to its primary armament, the Tu-95 is equipped with air-to-air missiles and defensive systems for self-protection. The aircraft's design allows it to perform various roles, including strategic bombing and long-range reconnaissance.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately 540 mph (870 km/h) and an impressive range of around 9,000 miles (14,484 km), the Tu-95 is well-suited for extended strategic missions. Its long-range capability enables it to conduct operations far from home bases.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Tu-95 Bear has played a significant role in strategic operations since its introduction. Its continued service highlights its effectiveness in long-range bombing missions and its role in maintaining a credible deterrent force.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS Tu160' %}
+
+                    <header>
+                      <h1>Tu-160 Blackjack</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Tu-160 Blackjack">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> Air-launched cruise missiles, nuclear and conventional bombs</p>
+                          <p><strong>Crew:</strong> 4 (pilot, co-pilot, and 2 navigators)</p>
+                          <p><strong>Speed:</strong> Approximately Mach 2 (1,385 mph or 2,220 km/h)</p>
+                          <p><strong>Range:</strong> Around 7,500 miles (12,000 km)</p>
+                          <p><strong>Features:</strong> Variable-sweep wing design, advanced avionics, stealth capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+              
+                          <h3>Introduction</h3>
+                          <p>The Tu-160 Blackjack is a supersonic variable-sweep wing heavy strategic bomber designed by the Soviet Union and currently operated by Russia. It is the largest and heaviest combat aircraft in the world and is capable of carrying a significant payload of nuclear and conventional weapons.</p>
+              
+                          <h3>Primary Armament</h3>
+                          <p>The Tu-160 can be equipped with a range of air-launched cruise missiles, including the Kh-55 and Kh-101, as well as a variety of nuclear and conventional bombs. This capability allows the Tu-160 to perform strategic bombing missions with high precision and versatility.</p>
+              
+                          <h3>Design and Features</h3>
+                          <p>One of the defining features of the Tu-160 is its variable-sweep wing design, which allows the aircraft to optimize its aerodynamic performance at various speeds. The Tu-160 also incorporates advanced avionics and stealth technology, enhancing its operational effectiveness and survivability.</p>
+              
+                          <h3>Performance and Range</h3>
+                          <p>The Tu-160 can achieve speeds of up to Mach 2, making it one of the fastest bombers in the world. With a range of approximately 7,500 miles, it can conduct long-range missions without the need for frequent refueling.</p>
+              
+                          <h3>Operational Impact</h3>
+                          <p>The Tu-160 has played a significant role in Russia's strategic air capabilities, serving as a key component of its nuclear deterrent force. Its advanced design and potent armament make it a formidable asset in strategic military operations.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS U2' %}
+
+                    <header>
+                      <h1>U-2 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="U-2 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Reconnaissance</p>
+                          <p><strong>Primary Armament:</strong> None (Unarmed)</p>
+                          <p><strong>Crew:</strong> 1 pilot</p>
+                          <p><strong>Speed:</strong> Approximately 450 mph (724 km/h)</p>
+                          <p><strong>Range:</strong> Over 6,000 miles (9,656 km)</p>
+                          <p><strong>Service Ceiling:</strong> 70,000 feet (21,336 meters)</p>
+                          <p><strong>Features:</strong> High-altitude reconnaissance, advanced camera and sensor systems, stealthy design</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The U-2 is a high-altitude reconnaissance aircraft developed by Lockheed. Known for its distinctive long wings and slender fuselage, the U-2 is designed for strategic reconnaissance missions. It has been in service since the 1950s and is renowned for its ability to operate at extremely high altitudes, allowing it to conduct surveillance and gather intelligence over a wide area.</p>
+                  
+                          <h3>Primary Features</h3>
+                          <p>The U-2's primary features include its ability to fly at altitudes of up to 70,000 feet (21,336 meters), which enables it to gather detailed imagery and electronic intelligence without interference from enemy defenses. The aircraft is equipped with sophisticated cameras and sensor systems that can capture high-resolution images and collect various types of data, including signals intelligence.</p>
+                  
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of around 450 mph (724 km/h) and a range exceeding 6,000 miles (9,656 km), the U-2 is capable of conducting long-duration missions. Its high-altitude capability allows it to avoid most anti-aircraft defenses and provides a unique vantage point for intelligence gathering.</p>
+                  
+                          <h3>Operational Impact</h3>
+                          <p>The U-2 has played a critical role in various intelligence-gathering operations since its introduction. It has been used extensively for strategic reconnaissance during the Cold War and continues to be an essential asset for modern military and intelligence operations. Its ability to gather detailed information from high altitudes makes it a valuable tool for national security and strategic planning.</p>
+                      </div>
+                  </section>
+                    
+                    {% elif predict == 'FOUND THIS IMAGE IS US2' %}
+
+                    <header>
+                      <h1>US2 Aircraft</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="US2 Aircraft">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Maritime Patrol</p>
+                          <p><strong>Primary Armament:</strong> Anti-ship missiles, depth charges</p>
+                          <p><strong>Secondary Armament:</strong> Various sensors for maritime surveillance</p>
+                          <p><strong>Crew:</strong> 2 pilots</p>
+                          <p><strong>Speed:</strong> Approximately 310 mph (500 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,000 miles (3,219 km) with standard load</p>
+                          <p><strong>Features:</strong> Advanced radar systems, long-range surveillance capabilities, and enhanced maritime tracking</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                          
+                          <h3>Introduction</h3>
+                          <p>The US2 is a state-of-the-art maritime patrol aircraft designed for extended surveillance and reconnaissance missions. Its advanced systems and specialized equipment make it highly effective in maritime environments, ensuring comprehensive monitoring and response capabilities.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>Equipped with advanced anti-ship missiles and depth charges, the US2 is capable of engaging and neutralizing maritime threats. Its armament is designed to provide robust defensive and offensive capabilities, making it a valuable asset in naval operations.</p>
+                          
+                          <h3>Versatility and Equipment</h3>
+                          <p>The US2 features an array of sensors and surveillance equipment, including advanced radar systems for tracking and monitoring maritime activities. This versatility allows it to perform various roles, including reconnaissance, anti-submarine warfare, and search and rescue missions.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a maximum speed of approximately 310 mph (500 km/h) and a range of around 2,000 miles (3,219 km), the US2 is designed for long-duration missions. Its performance characteristics ensure that it can cover extensive areas and operate effectively in diverse maritime conditions.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The US2 has become an essential component in maritime patrol operations, offering enhanced capabilities for surveillance and threat detection. Its continued deployment highlights its significance in maintaining maritime security and supporting naval operations across the globe.</p>
+                      </div>
+                  </section>
+
+                    {% elif predict == 'FOUND THIS IMAGE IS V22' %}
+
+                    <header>
+                      <h1>V22 Osprey</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="V22 Osprey">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Tiltrotor Military Aircraft</p>
+                          <p><strong>Primary Armament:</strong> None (configurable with weapons depending on mission)</p>
+                          <p><strong>Secondary Armament:</strong> Can be equipped with various weapons, including machine guns and missiles</p>
+                          <p><strong>Crew:</strong> 4 (2 pilots and 2 crew chiefs)</p>
+                          <p><strong>Speed:</strong> Approximately 275 mph (443 km/h)</p>
+                          <p><strong>Range:</strong> Around 1,000 miles (1,609 km)</p>
+                          <p><strong>Features:</strong> Tiltrotor technology allowing for vertical takeoff and landing (VTOL), combination of helicopter and fixed-wing flight capabilities</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+              
+                          <h3>Introduction</h3>
+                          <p>The V22 Osprey is a tiltrotor aircraft developed by Bell Helicopter and Boeing. It combines the vertical takeoff and landing capabilities of a helicopter with the speed and range of a fixed-wing aircraft. Designed for both military and civilian applications, the V22 offers versatility and efficiency in various operational environments.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>Unlike many military aircraft, the V22 Osprey does not have fixed armament. Instead, it can be equipped with a range of mission-specific weaponry depending on the operational requirements. This flexibility allows it to be configured for various roles, including transport, reconnaissance, and combat support.</p>
+                          
+                          <h3>Versatility and Capabilities</h3>
+                          <p>The V22 Osprey’s tiltrotor design allows it to perform vertical takeoffs and landings like a helicopter while achieving higher speeds and longer ranges akin to fixed-wing aircraft. This makes it ideal for rapid troop deployment, search and rescue missions, and logistical support. The aircraft’s ability to transition between helicopter and airplane modes provides a unique advantage in complex operational scenarios.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately 275 mph (443 km/h) and a range of around 1,000 miles (1,609 km), the V22 Osprey is well-suited for both short and long-range missions. Its versatility allows it to cover a wide range of operational needs, from quick insertions to extended reconnaissance missions.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The V22 Osprey has been a significant addition to modern military operations, providing enhanced capabilities for troop transport, logistics, and special operations. Its unique design and operational versatility have proven valuable in a variety of combat and humanitarian missions, reflecting its importance in contemporary military strategy.</p>
+                      </div>
+                  </section>
+
+                    
+
+
+                    {% elif predict == 'FOUND THIS IMAGE IS Vulcan' %}
+
+                    <header>
+                      <h1>Avro Vulcan</h1>
+                  </header>
+                  <section class="details">
+                      <img class="image" src="{{ obj.image.url }}" alt="Avro Vulcan">
+                      <div class="info">
+                          <h2>Specifications</h2>
+                          <p><strong>Role:</strong> Strategic Bomber</p>
+                          <p><strong>Primary Armament:</strong> 21,000 lb (9,500 kg) of bombs</p>
+                          <p><strong>Secondary Armament:</strong> None (Primarily a bomber aircraft)</p>
+                          <p><strong>Crew:</strong> 5 (Pilot, Co-pilot, Flight Engineer, Navigator, and Radio Operator)</p>
+                          <p><strong>Speed:</strong> Approximately 645 mph (1,040 km/h)</p>
+                          <p><strong>Range:</strong> Around 2,400 miles (3,860 km) with maximum fuel</p>
+                          <p><strong>Features:</strong> Delta-wing design, variable wing geometry, and advanced avionics for its time</p>
+                      </div>
+                      <div class="description">
+                          <h2>Overview</h2>
+                  
+                          <h3>Introduction</h3>
+                          <p>The Avro Vulcan is a British strategic bomber that was a key component of the United Kingdom's airborne nuclear deterrent during the Cold War. Developed by Avro, the Vulcan features a distinctive delta-wing design and was renowned for its high performance and advanced technology for its era.</p>
+                          
+                          <h3>Primary Armament</h3>
+                          <p>The Vulcan was capable of carrying up to 21,000 pounds (9,500 kg) of bombs in its bomb bay. It was equipped to deliver a range of conventional and nuclear weapons, making it a formidable asset in the UK's strategic bombing capability.</p>
+                          
+                          <h3>Versatility and Design</h3>
+                          <p>Featuring a unique delta-wing configuration, the Vulcan was designed for high-speed, high-altitude operations. The aircraft’s design included advanced avionics and electronic countermeasures to evade enemy defenses and increase mission success rates. Its large wingspan and powerful engines enabled it to carry a substantial payload over long distances.</p>
+                          
+                          <h3>Performance and Range</h3>
+                          <p>With a top speed of approximately 645 mph (1,040 km/h) and a range of around 2,400 miles (3,860 km), the Vulcan could perform extended strategic missions. Its delta-wing design contributed to its excellent high-speed performance and aerodynamic efficiency.</p>
+                          
+                          <h3>Operational Impact</h3>
+                          <p>The Vulcan was an integral part of the UK’s nuclear deterrent strategy during the Cold War, demonstrating its capabilities in various training and deterrent roles. Its service life extended into the late 1980s, and it remains a symbol of British engineering and air power.</p>
+                      </div>
+                  </section>
+                  
+                    
+                    
+
+{% endif %}
+{% endif %}
+
+</body>
+</html>
